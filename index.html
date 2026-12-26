@@ -175,12 +175,12 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)};
- var qs=new URLSearchParams(location.search);var utm=qs.get('utm_source')||'directo';
+ var qs=new URLSearchParams(location.search);var utm=qs.get('utm_source')||'directo';var ucr=qs.get('utm_content')||'';var uct=/^[a-z0-9_-]{1,24}$/.test(ucr)?ucr:'';
 if(!TEST_MODE){
   $('fbody').style.display='none';var tb=$('tallybox');tb.hidden=false;
   var h=document.createElement('h2');h.textContent='Avísame cuando esté lista';tb.appendChild(h);var bx=document.createElement('div');bx.style.cssText='background:#fff;border-radius:12px;padding:8px;margin-top:12px';tb.appendChild(bx);
   var fr=document.createElement('iframe');fr.title='Formulario para dejar tu correo';fr.width='100%';fr.height='520';fr.style.border='0';fr.setAttribute('loading','lazy');
-  function tsrc(){return 'https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&dynamicHeight=1&utm_source='+encodeURIComponent(utm)+'&interactuo='+(window.__interactuo||'no')}
+  function tsrc(){return 'https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&dynamicHeight=1&utm_source='+encodeURIComponent(utm)+'&utm_content='+encodeURIComponent(uct)+'&interactuo='+(window.__interactuo||'no')}
   window.__setTallyInteractuo=function(){var u=tsrc();if(fr.src!==u)fr.src=u};fr.src=tsrc();
   bx.appendChild(fr);var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};document.body.appendChild(sc);
  }
@@ -201,7 +201,7 @@ if(!TEST_MODE){
   $('e-ok').classList.toggle('show',!okC);
   if(!okE||!okC||!okP){show('Revisa lo que está en rojo.','err');(!okE?$('email'):!okP?$('perm'):$('ok')).focus();return}
   var pago=(document.querySelector('input[name=pago]:checked')||{}).value||'';
-  var data={email:em,examen:$('examen').value.trim(),pago:pago,cual:$('cual').value.trim(),edad:edad,permiso_tutor:minor?true:'',aviso:true,utm_source:utm,interactuo:window.__interactuo||'no',ts:new Date().toISOString()};
+  var data={email:em,examen:$('examen').value.trim(),pago:pago,cual:$('cual').value.trim(),edad:edad,permiso_tutor:minor?true:'',aviso:true,utm_source:utm,utm_content:uct,interactuo:window.__interactuo||'no',ts:new Date().toISOString()};
   var b=$('send');b.disabled=true;b.textContent='Enviando…';show('Enviando…','info');
   function done(){$('fbody').style.display='none';var t=$('thanks');t.classList.add('show');t.focus()}
   if(TEST_MODE&&qs.get('simular')==='error'){setTimeout(function(){b.disabled=false;b.textContent='Avísame';show('No pudimos enviar tu correo. Revisa tu conexión e inténtalo de nuevo.','err')},600);return}
