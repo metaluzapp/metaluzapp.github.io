@@ -41,7 +41,7 @@
   ring.classList.toggle('soon',days<=14);ring.classList.toggle('hoy',days===0);tc.hidden=true;$('go3').hidden=true;
   var frac=Math.min(days,MAXR)/MAXR;
   var txt=days===0?'Tu examen es hoy':days===1?'Falta 1 día':'Faltan '+days+' días';
-  function fin(){num.textContent=days;fg.style.strokeDashoffset=C*(1-frac);lbl.firstChild.nodeValue=txt;$('vlive').textContent=days===0?'Tu examen es hoy.':txt+' para tu examen '+examName+'.';
+  function fin(){num.textContent=days;$('ud').textContent=days===1?'día':'días';fg.style.strokeDashoffset=C*(1-frac);lbl.firstChild.nodeValue=txt;$('vlive').textContent=days===0?'Tu examen es hoy.':txt+' para tu examen '+examName+'.';
    $('ex-s').textContent='Examen '+examName+' · '+dateTxt;tc.hidden=false;$('go3').hidden=false;
    // 0 días: no hay "Faltan 0"
   }
