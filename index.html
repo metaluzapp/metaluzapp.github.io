@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metaluz (nombre provisional)</title>
+<title>Metaluz (nombre provisional) - 26122026</title>
 <meta name="description" content="Una app para estudiar para tu examen de ingreso, un paso pequeño al día. Versión de prueba en desarrollo; deja tu correo para enterarte.">
-<link rel="canonical" href="https://metaluzapp.github.io/"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:url" content="https://metaluzapp.github.io/"><meta property="og:title" content="Metaluz (nombre provisional)"><link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="demo.css">
 <style>
 header{padding:20px 0}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -44,6 +45,11 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
 @media(max-width:760px){.shots,.promises{grid-template-columns:1fr}.shots figure{max-width:320px;margin:0 auto}.form{padding:20px}.hero img{max-width:280px}}
 </style></head>
 <body><main id="main">
+<!--
+ CONFIGURACION (editar antes de publicar):
+ TALLY_ID: id del formulario de Tally (tally.so/r/ID). Con file:// o ?demo=1 (o id vacío) = modo de prueba local: no se carga ni se envía nada. En modo real se incrusta el formulario de Tally (con utm_source de la URL) en lugar del formulario local.
+ Medición: contar vistas reales en el panel de la plataforma de hosting o con el registro del formulario; excluir ?utm_source=qa. No hay código de seguimiento de terceros.
+-->
 <script>var TALLY_ID="Nq02Bp";var TEST_MODE=!TALLY_ID||location.protocol==="file:"||/(^|[?&])demo=1/.test(location.search);</script>
 <header><div class="wrap"><div class="logo">Metaluz<small>nombre provisional</small></div><button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema: auto</button></div></header>
 
@@ -52,31 +58,72 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
   <span class="tag">Versión de prueba, aún sin publicar</span>
   <h1>Llega a tu examen sabiendo qué estudiar hoy.</h1>
   <p class="lead">Si estudias para el examen de ingreso a la universidad, Metaluz te da un paso pequeño cada día, sin presión y sin castigos.</p>
-  <a class="btn" href="#correo">Quiero enterarme</a>
+  <a class="btn" href="#demo" id="hero-demo">Pruébalo en menos de un minuto</a> <a class="btn sec" href="#correo">Quiero enterarme</a>
  </div>
 </div>
 
+<section id="demo"><div class="wrap"><div class="demo" id="demo-box">
+ <div class="demo-top"><div class="dots" aria-hidden="false"><span id="paso">Paso 1 de 4</span><span id="dots" style="display:flex;gap:6px;margin-left:8px"><i class="on"></i><i></i><i></i><i></i></span></div><button class="btn ghost" id="skip" type="button">Omitir demo</button></div>
+ <div class="vh" id="vlive" role="status" aria-live="polite"></div>
+ <div class="step" id="s1"><h2 class="st-h">Pruébalo</h2><h3 class="st" style="font-size:19px;margin-bottom:6px">Escribe la fecha de tu examen y mira cómo se vería tu primer día</h3>
+  <form id="f1" novalidate>
+   <div class="lab" id="ex-l" style="margin-top:12px">¿Qué examen presentas?</div>
+   <div class="chips" role="radiogroup" aria-labelledby="ex-l">
+    <label class="chip"><input type="radio" name="ex" value="unam" data-n="de la UNAM"><span>Examen de la UNAM</span></label>
+    <label class="chip"><input type="radio" name="ex" value="ipn" data-n="del IPN"><span>Examen del IPN</span></label>
+    <label class="chip"><input type="radio" name="ex" value="exani" data-n="EXANI-II"><span>EXANI-II</span></label>
+   </div>
+   <label for="fecha">Fecha de tu examen</label>
+   <input id="fecha" type="date" aria-describedby="derr fnote" placeholder="aaaa-mm-dd">
+   <p class="note" id="fnote">Tu fecha no sale de tu dispositivo.</p>
+   <p class="derr" id="derr" role="alert"></p>
+   <div class="row"><button class="btn" type="submit">Ver mi cuenta regresiva</button></div>
+  </form></div>
+ <div class="step" id="s2" hidden><h3 class="st" style="font-size:19px">Tu cuenta regresiva</h3>
+  <div class="ringbox"><div class="ring" id="ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bg" cx="80" cy="80" r="65"/><circle class="fg" cx="80" cy="80" r="65"/></svg><div class="num" aria-hidden="true"><span id="numd">0</span><small>días</small></div></div>
+   <div class="faltan"><span id="faltan"> </span><small id="ex-s"></small></div></div>
+  <div class="tcard" id="tcard" hidden><span class="tag2">Tarea de hoy · 2 min · datos de ejemplo</span><h3>Repasar ecuaciones sencillas</h3><p style="margin:0;color:var(--mu);font-size:16px">Una sola pregunta para empezar. Sin cronómetro y sin castigos.</p></div>
+  <div class="row"><button class="btn" id="go3" type="button" hidden>Empezar tarea</button><button class="btn ghost" id="back2" type="button">Cambiar fecha</button></div></div>
+ <div class="step" id="s3" hidden><h3 class="st" style="font-size:19px">Tarea de hoy: una pregunta</h3>
+  <div class="qcard"><span class="tag2">Datos de ejemplo · Preguntas elaboradas por Metaluz</span><h3>Si 3x + 5 = 20, ¿cuánto vale x?</h3>
+   <div class="opts" role="group" aria-label="Opciones de respuesta">
+    <button class="opt-b" type="button" data-v="3"><span>3</span><span class="mk"></span></button>
+    <button class="opt-b" type="button" data-v="5"><span>5</span><span class="mk"></span></button>
+    <button class="opt-b" type="button" data-v="15"><span>15</span><span class="mk"></span></button>
+    <button class="opt-b" type="button" data-v="25"><span>25</span><span class="mk"></span></button>
+   </div>
+   <div class="fb" id="fb" role="status" aria-live="polite"><strong id="fbt"></strong><p>Resta 5 de ambos lados: 3x = 15. Luego divide entre 3: x = 5.</p></div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" id="rep" type="button">Reportar pregunta</button></div>
+   <p class="rep-msg" id="repm" role="status"></p>
+  </div>
+  <div class="row"><button class="btn" id="go4" type="button" hidden>Ver mi primer día</button></div></div>
+ <div class="step" id="s4" hidden><h3 class="st" style="font-size:19px">Así sería tu primer día</h3>
+  <ul class="recap"><li><span class="n">1</span><span id="r1"></span></li><li><span class="n">2</span><span>Hiciste una tarea de 2 minutos.</span></li><li><span class="n">3</span><span id="recap-q"></span></li></ul>
+  <p class="note">Mañana, un paso pequeño más. Si faltas unos días, tu plan se ajusta. Todo lo de esta demo es de ejemplo; las preguntas de práctica irán por tema del examen.</p>
+  <div class="row"><button class="btn" id="tomail" type="button">Dejar mi correo</button><button class="btn ghost" id="again" type="button">Probar con otra fecha</button></div></div>
+</div></div></section>
+
 <section><div class="wrap"><h2>Lo que estamos construyendo</h2>
  <div class="shots">
-  <figure><img src="img/hoy.png" alt="Pantalla Hoy con cuenta regresiva y una tarea de 2 minutos" loading="lazy"><figcaption><strong>Hoy.</strong> Eliges la fecha de tu examen y ves una sola tarea pequeña para empezar en 2 minutos.</figcaption></figure>
-  <figure><img src="img/destellos.png" alt="Pantalla Destellos, donde guardas ideas mientras estudias" loading="lazy"><figcaption><strong>Destellos.</strong> Si se te ocurre algo mientras estudias, lo anotas con un toque y sigues.</figcaption></figure>
-  <figure><img src="img/bloque.png" alt="Pantalla Bloque con un temporizador de 25 minutos" loading="lazy"><figcaption><strong>Bloque.</strong> Bloque de concentración con temporizador, sin distracciones. También habrá Simulacro básico para practicar con tiempo.</figcaption></figure>
+  <figure class="rv"><img src="img/hoy.png" width="1608" height="3424" alt="Pantalla Hoy con cuenta regresiva y una tarea de 2 minutos" loading="lazy"><figcaption><strong>Hoy.</strong> Eliges la fecha de tu examen y ves una sola tarea pequeña para empezar en 2 minutos.</figcaption></figure>
+  <figure class="rv"><img src="img/destellos.png" width="1608" height="3424" alt="Pantalla Destellos, donde guardas ideas mientras estudias" loading="lazy"><figcaption><strong>Destellos.</strong> Si se te ocurre algo mientras estudias, lo anotas con un toque y sigues.</figcaption></figure>
+  <figure class="rv"><img src="img/bloque.png" width="1608" height="3424" alt="Pantalla Bloque con un temporizador de 25 minutos" loading="lazy"><figcaption><strong>Bloque.</strong> Bloque de concentración con temporizador, sin distracciones. También habrá Simulacro básico para practicar con tiempo.</figcaption></figure>
  </div></div></section>
 
 <section><div class="wrap"><h2>Tres promesas</h2>
  <div class="promises">
-  <div class="card"><h3>Sin castigos</h3><p>Si faltas unos días, tu plan se ajusta. No pierdes nada.</p></div>
-  <div class="card"><h3>Sin anuncios</h3><p>Nada de publicidad mientras estudias.</p></div>
-  <div class="card"><h3>Lo que ganas no se bloquea</h3><p>Lo que ya lograste sigue siendo tuyo.</p></div>
+  <div class="card rv"><h3>Sin castigos</h3><p>Si faltas unos días, tu plan se ajusta. No pierdes nada.</p></div>
+  <div class="card rv"><h3>Sin anuncios</h3><p>Nada de publicidad mientras estudias.</p></div>
+  <div class="card rv"><h3>Lo que ganas no se bloquea</h3><p>Lo que ya lograste sigue siendo tuyo.</p></div>
  </div></div></section>
 
-<section><div class="wrap"><div class="honest"><strong>Seamos claros:</strong> no vendemos ni compartimos preguntas ni respuestas de ningún examen, y esto no es un curso ni una guía. Es una versión de prueba, todavía no está publicada. Soy Thunder, la persona que la está haciendo. Si dejas tu correo, te aviso cuando haya algo que probar. Hoy la prueba se centra en: fecha de examen que tú escribes, tarea de hoy de 2 minutos, Simulacro básico, Destellos y Bloque.</div></div></section>
+<section><div class="wrap"><div class="honest rv"><strong>Seamos claros:</strong> no vendemos ni compartimos preguntas ni respuestas de ningún examen, y esto no es un curso ni una guía. Es una versión de prueba, todavía no está publicada. Soy Thunder, la persona que la está haciendo. Si dejas tu correo, te aviso cuando haya algo que probar. Hoy la prueba se centra en: fecha de examen que tú escribes, tarea de hoy de 2 minutos, Simulacro básico, Destellos y Bloque.</div></div></section>
 
 <section id="correo"><div class="wrap">
  <form class="form" id="f" novalidate>
   <div id="fbody">
   <h2>Avísame cuando esté lista</h2>
-  <p class="sub">Solo te escribiré para avisarte de la prueba.</p>
+  <p class="sub">Solo te escribiré para avisarte de la prueba. Solo anotamos si probaste la demo, no tu fecha de examen.</p>
   <label for="email">Tu correo</label>
   <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required aria-describedby="e-email">
   <p class="err-t" id="e-email" role="alert">Escribe un correo válido, por ejemplo nombre@correo.com.</p>
@@ -108,7 +155,7 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
   <p class="testmode" id="tm"></p>
   </div>
   <div id="tallybox" hidden></div>
-  <div class="thanks" id="thanks" role="status" tabindex="-1"><h2>¡Gracias!</h2><p class="sub">Ya tenemos tu correo. Te escribiremos solo cuando haya una versión de prueba.</p></div>
+  <div class="thanks" id="thanks" role="status" tabindex="-1"><svg class="gtick tick pop" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><h2>¡Gracias!</h2><p class="sub">Ya tenemos tu correo. Te escribiremos solo cuando haya una versión de prueba.</p></div>
  </form>
 </div></section>
 
@@ -118,6 +165,7 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
  <p><a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
 </div></footer>
 </main>
+<script src="demo.js" defer></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)};
@@ -126,7 +174,8 @@ if(!TEST_MODE){
   $('fbody').style.display='none';var tb=$('tallybox');tb.hidden=false;
   var h=document.createElement('h2');h.textContent='Avísame cuando esté lista';tb.appendChild(h);var bx=document.createElement('div');bx.style.cssText='background:#fff;border-radius:12px;padding:8px;margin-top:12px';tb.appendChild(bx);
   var fr=document.createElement('iframe');fr.title='Formulario para dejar tu correo';fr.width='100%';fr.height='520';fr.style.border='0';fr.setAttribute('loading','lazy');
-  fr.src='https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&dynamicHeight=1&utm_source='+encodeURIComponent(utm);
+  function tsrc(){return 'https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&dynamicHeight=1&utm_source='+encodeURIComponent(utm)+'&interactuo='+(window.__interactuo||'no')}
+  window.__setTallyInteractuo=function(){var u=tsrc();if(fr.src!==u)fr.src=u};fr.src=tsrc();
   bx.appendChild(fr);var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};document.body.appendChild(sc);
  }
  if(TEST_MODE)$('tm').textContent='Modo de prueba local: no se envía nada a ningún servidor.';
@@ -146,7 +195,7 @@ if(!TEST_MODE){
   $('e-ok').classList.toggle('show',!okC);
   if(!okE||!okC||!okP){show('Revisa lo que está en rojo.','err');(!okE?$('email'):!okP?$('perm'):$('ok')).focus();return}
   var pago=(document.querySelector('input[name=pago]:checked')||{}).value||'';
-  var data={email:em,examen:$('examen').value.trim(),pago:pago,cual:$('cual').value.trim(),edad:edad,permiso_tutor:minor?true:'',aviso:true,utm_source:utm,ts:new Date().toISOString()};
+  var data={email:em,examen:$('examen').value.trim(),pago:pago,cual:$('cual').value.trim(),edad:edad,permiso_tutor:minor?true:'',aviso:true,utm_source:utm,interactuo:window.__interactuo||'no',ts:new Date().toISOString()};
   var b=$('send');b.disabled=true;b.textContent='Enviando…';show('Enviando…','info');
   function done(){$('fbody').style.display='none';var t=$('thanks');t.classList.add('show');t.focus()}
   if(TEST_MODE&&qs.get('simular')==='error'){setTimeout(function(){b.disabled=false;b.textContent='Avísame';show('No pudimos enviar tu correo. Revisa tu conexión e inténtalo de nuevo.','err')},600);return}
