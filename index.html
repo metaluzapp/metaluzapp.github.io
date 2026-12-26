@@ -2,6 +2,11 @@
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metaluz (nombre provisional) - 26122026</title>
 <meta name="description" content="Una app para estudiar para tu examen de ingreso, un paso pequeño al día. Versión de prueba en desarrollo; deja tu correo para enterarte.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Metaluz">
+<meta property="og:title" content="Metaluz: llega a tu examen sabiendo qué estudiar hoy">
+<meta property="og:description" content="Un paso pequeño al día para tu examen de ingreso. Versión de prueba en desarrollo; deja tu correo para enterarte.">
+<meta property="og:url" content="https://metaluzapp.github.io/"><meta property="og:image" content="https://metaluzapp.github.io/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Metaluz: llega a tu examen sabiendo qué estudiar hoy">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Metaluz: llega a tu examen sabiendo qué estudiar hoy"><meta name="twitter:description" content="Un paso pequeño al día para tu examen de ingreso. Versión de prueba en desarrollo."><meta name="twitter:image" content="https://metaluzapp.github.io/img/og.png">
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="demo.css">
 <style>
@@ -27,6 +32,7 @@ section>.wrap>h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:24px}
 label,.lab{display:block;font-weight:600;margin:16px 0 8px;font-size:16px}
 input[type=email],textarea,select{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:400 16px Inter,sans-serif}
 textarea{min-height:88px;resize:vertical}
+::placeholder{color:var(--mu);opacity:1}
 .opt{font-weight:400;color:var(--mu);font-size:14px}
 .radios{display:flex;flex-wrap:wrap;gap:12px}
 .radios label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;min-height:44px}
@@ -105,9 +111,9 @@ footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}
 
 <section><div class="wrap"><h2>Lo que estamos construyendo</h2>
  <div class="shots">
-  <figure class="rv"><img src="img/hoy.png" width="1608" height="3424" alt="Pantalla Hoy con cuenta regresiva y una tarea de 2 minutos" loading="lazy"><figcaption><strong>Hoy.</strong> Eliges la fecha de tu examen y ves una sola tarea pequeña para empezar en 2 minutos.</figcaption></figure>
-  <figure class="rv"><img src="img/destellos.png" width="1608" height="3424" alt="Pantalla Destellos, donde guardas ideas mientras estudias" loading="lazy"><figcaption><strong>Destellos.</strong> Si se te ocurre algo mientras estudias, lo anotas con un toque y sigues.</figcaption></figure>
-  <figure class="rv"><img src="img/bloque.png" width="1608" height="3424" alt="Pantalla Bloque con un temporizador de 25 minutos" loading="lazy"><figcaption><strong>Bloque.</strong> Bloque de concentración con temporizador, sin distracciones. También habrá Simulacro básico para practicar con tiempo.</figcaption></figure>
+  <figure class="rv"><picture><source srcset="img/hoy.webp" type="image/webp"><img src="img/hoy.png" width="780" height="1661" alt="Pantalla Hoy con cuenta regresiva y una tarea de 2 minutos" loading="lazy"></picture><figcaption><strong>Hoy.</strong> Eliges la fecha de tu examen y ves una sola tarea pequeña para empezar en 2 minutos.</figcaption></figure>
+  <figure class="rv"><picture><source srcset="img/destellos.webp" type="image/webp"><img src="img/destellos.png" width="780" height="1661" alt="Pantalla Destellos, donde guardas ideas mientras estudias" loading="lazy"></picture><figcaption><strong>Destellos.</strong> Si se te ocurre algo mientras estudias, lo anotas con un toque y sigues.</figcaption></figure>
+  <figure class="rv"><picture><source srcset="img/bloque.webp" type="image/webp"><img src="img/bloque.png" width="780" height="1661" alt="Pantalla Bloque con un temporizador de 25 minutos" loading="lazy"></picture><figcaption><strong>Bloque.</strong> Bloque de concentración con temporizador, sin distracciones. También habrá Simulacro básico para practicar con tiempo.</figcaption></figure>
  </div></div></section>
 
 <section><div class="wrap"><h2>Tres promesas</h2>
