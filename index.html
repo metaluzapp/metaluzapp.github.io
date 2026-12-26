@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metaluz (nombre provisional)</title>
+<meta name="description" content="Una app para estudiar para tu examen de ingreso, un paso pequeño al día. Versión de prueba en desarrollo; deja tu correo para enterarte.">
+<link rel="canonical" href="https://metaluzapp.github.io/"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:url" content="https://metaluzapp.github.io/"><meta property="og:title" content="Metaluz (nombre provisional)"><link rel="stylesheet" href="shared.css">
+<style>
+header{padding:20px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:600 22px Poppins,sans-serif}.logo small{display:block;font:400 13px Inter,sans-serif;color:var(--mu)}
+.theme{min-height:44px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--tx);font:600 14px Inter,sans-serif;cursor:pointer}
+.hero{padding:32px 20px 24px;max-width:1040px;margin:0 auto}.hero>div{max-width:720px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin-bottom:16px}
+.hero p.lead{font-size:19px;color:var(--mu);margin:0 0 24px}
+.tag{display:inline-block;background:var(--sf);border:1.5px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mu);margin-bottom:16px}
+section{padding:40px 0}
+section>.wrap>h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:24px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border-radius:13%/6%}
+.shots figcaption{margin-top:12px;font-size:15px;color:var(--mu)}
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--sf);border:1.5px solid var(--ln);border-radius:16px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}.card p{margin:0;color:var(--mu);font-size:16px}
+.honest{background:var(--sf);border-left:6px solid var(--ac2);border-radius:12px;padding:20px 24px;font-size:17px}
+.form{background:var(--sf);border:1.5px solid var(--ln);border-radius:20px;padding:28px;max-width:620px}
+.form h2{margin-bottom:8px}.form .sub{color:var(--mu);margin:0 0 20px}
+label,.lab{display:block;font-weight:600;margin:16px 0 8px;font-size:16px}
+input[type=email],textarea,select{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:400 16px Inter,sans-serif}
+textarea{min-height:88px;resize:vertical}
+.opt{font-weight:400;color:var(--mu);font-size:14px}
+.radios{display:flex;flex-wrap:wrap;gap:12px}
+.radios label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;min-height:44px}
+.radios input,.consent input{width:22px;height:22px;accent-color:var(--ac);flex:none}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:20px 0;font-weight:400;font-size:15px;color:var(--tx)}
+.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.msg.show{display:block}.msg.err{background:var(--bg);border:1.5px solid var(--er);color:var(--er)}
+.msg.info{background:var(--bg);border:1.5px solid var(--ac);color:var(--tx)}
+.minor{background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:12px 16px;margin:12px 0}.minor[hidden]{display:none}.minor p{margin:0 0 8px;font-size:15px}.minor .consent{margin:8px 0}
+.err-t{color:var(--er);font-size:14px;margin:6px 0 12px;display:none}.err-t.show{display:block}
+input.bad{border-color:var(--er)}
+.thanks{display:none;text-align:left}.thanks.show{display:block}
+.testmode{font-size:13px;color:var(--mu);margin-top:12px}
+footer{padding:40px 0 56px;color:var(--mu);font-size:14px;border-top:1.5px solid var(--ln);margin-top:40px}
+footer p{margin:0 0 8px}footer a,.consent a{display:inline-block;padding:10px 0}.consent a{padding:0}
+@media(max-width:760px){.shots,.promises{grid-template-columns:1fr}.shots figure{max-width:320px;margin:0 auto}.form{padding:20px}.hero img{max-width:280px}}
+</style></head>
+<body><main id="main">
+<script>var TALLY_ID="Nq02Bp";var TEST_MODE=!TALLY_ID||location.protocol==="file:"||/(^|[?&])demo=1/.test(location.search);</script>
+<header><div class="wrap"><div class="logo">Metaluz<small>nombre provisional</small></div><button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema: auto</button></div></header>
+
+<div class="wrap hero">
+ <div>
+  <span class="tag">Versión de prueba, aún sin publicar</span>
+  <h1>Llega a tu examen sabiendo qué estudiar hoy.</h1>
+  <p class="lead">Si estudias para el examen de ingreso a la universidad, Metaluz te da un paso pequeño cada día, sin presión y sin castigos.</p>
+  <a class="btn" href="#correo">Quiero enterarme</a>
+ </div>
+</div>
+
+<section><div class="wrap"><h2>Lo que estamos construyendo</h2>
+ <div class="shots">
+  <figure><img src="img/hoy.png" alt="Pantalla Hoy con cuenta regresiva y una tarea de 2 minutos" loading="lazy"><figcaption><strong>Hoy.</strong> Eliges la fecha de tu examen y ves una sola tarea pequeña para empezar en 2 minutos.</figcaption></figure>
+  <figure><img src="img/destellos.png" alt="Pantalla Destellos, donde guardas ideas mientras estudias" loading="lazy"><figcaption><strong>Destellos.</strong> Si se te ocurre algo mientras estudias, lo anotas con un toque y sigues.</figcaption></figure>
+  <figure><img src="img/bloque.png" alt="Pantalla Bloque con un temporizador de 25 minutos" loading="lazy"><figcaption><strong>Bloque.</strong> Bloque de concentración con temporizador, sin distracciones. También habrá Simulacro básico para practicar con tiempo.</figcaption></figure>
+ </div></div></section>
+
+<section><div class="wrap"><h2>Tres promesas</h2>
+ <div class="promises">
+  <div class="card"><h3>Sin castigos</h3><p>Si faltas unos días, tu plan se ajusta. No pierdes nada.</p></div>
+  <div class="card"><h3>Sin anuncios</h3><p>Nada de publicidad mientras estudias.</p></div>
+  <div class="card"><h3>Lo que ganas no se bloquea</h3><p>Lo que ya lograste sigue siendo tuyo.</p></div>
+ </div></div></section>
+
+<section><div class="wrap"><div class="honest"><strong>Seamos claros:</strong> no vendemos ni compartimos preguntas ni respuestas de ningún examen, y esto no es un curso ni una guía. Es una versión de prueba, todavía no está publicada. Soy Thunder, la persona que la está haciendo. Si dejas tu correo, te aviso cuando haya algo que probar. Hoy la prueba se centra en: fecha de examen que tú escribes, tarea de hoy de 2 minutos, Simulacro básico, Destellos y Bloque.</div></div></section>
+
+<section id="correo"><div class="wrap">
+ <form class="form" id="f" novalidate>
+  <div id="fbody">
+  <h2>Avísame cuando esté lista</h2>
+  <p class="sub">Solo te escribiré para avisarte de la prueba.</p>
+  <label for="email">Tu correo</label>
+  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required aria-describedby="e-email">
+  <p class="err-t" id="e-email" role="alert">Escribe un correo válido, por ejemplo nombre@correo.com.</p>
+  <label for="examen">¿Qué examen presentas y qué es lo más difícil de empezar? <span class="opt">(opcional)</span></label>
+  <textarea id="examen" name="examen" maxlength="400"></textarea>
+  <div class="lab" id="pay-l">¿Alguna vez pagaste por una app de estudio o de concentración? <span class="opt">(opcional)</span></div>
+  <div class="radios" role="radiogroup" aria-labelledby="pay-l">
+   <label><input type="radio" name="pago" value="si"> Sí</label>
+   <label><input type="radio" name="pago" value="no"> No</label>
+  </div>
+  <label for="cual" style="margin-top:12px">Si respondiste que sí, ¿cuál? <span class="opt">(opcional)</span></label>
+  <input id="cual" name="cual" type="text" maxlength="80" style="width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:400 16px Inter,sans-serif">
+  <div class="lab" id="edad-l">¿Qué edad tienes? <span class="opt">(opcional)</span></div>
+  <div class="radios" role="radiogroup" aria-labelledby="edad-l">
+   <label><input type="radio" name="edad" value="16-17"> 16 a 17 años</label>
+   <label><input type="radio" name="edad" value="18-19"> 18 a 19 años</label>
+   <label><input type="radio" name="edad" value="20+"> 20 años o más</label>
+   <label><input type="radio" name="edad" value="no-dice"> Prefiero no decir</label>
+  </div>
+  <div class="minor" id="minor" hidden>
+   <p>Si tienes 16 o 17 años, pídele permiso a tu mamá, papá o tutor antes de enviar tu correo.</p>
+   <label class="consent" for="perm"><input id="perm" name="permiso_tutor" type="checkbox" aria-describedby="e-perm"><span>Tengo permiso de mi mamá, papá o tutor.</span></label>
+   <p class="err-t" id="e-perm" role="alert">Marca la casilla para confirmar que tienes permiso de tu mamá, papá o tutor.</p>
+  </div>
+  <label class="consent" for="ok"><input id="ok" name="aviso" type="checkbox" required aria-describedby="e-ok"><span>He leído el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad simplificado</a> (<a href="aviso-integral.html" target="_blank" rel="noopener">integral</a>) y acepto el tratamiento de mi correo para recibir el aviso de lanzamiento.</span></label>
+  <p class="err-t" id="e-ok" role="alert">Para continuar, marca la casilla del aviso de privacidad.</p>
+  <button class="btn" id="send" type="submit">Avísame</button>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <p class="testmode" id="tm"></p>
+  </div>
+  <div id="tallybox" hidden></div>
+  <div class="thanks" id="thanks" role="status" tabindex="-1"><h2>¡Gracias!</h2><p class="sub">Ya tenemos tu correo. Te escribiremos solo cuando haya una versión de prueba.</p></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <p>Metaluz es un nombre provisional y puede cambiar. Es un proyecto independiente de Thunder.</p>
+ <p>No afiliado a UNAM, IPN ni CENEVAL. Los nombres de las instituciones se mencionan solo para describir a quién va dirigida la prueba.</p>
+ <p><a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
+</div></footer>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var qs=new URLSearchParams(location.search);var utm=qs.get('utm_source')||'directo';
+if(!TEST_MODE){
+  $('fbody').style.display='none';var tb=$('tallybox');tb.hidden=false;
+  var h=document.createElement('h2');h.textContent='Avísame cuando esté lista';tb.appendChild(h);var bx=document.createElement('div');bx.style.cssText='background:#fff;border-radius:12px;padding:8px;margin-top:12px';tb.appendChild(bx);
+  var fr=document.createElement('iframe');fr.title='Formulario para dejar tu correo';fr.width='100%';fr.height='520';fr.style.border='0';fr.setAttribute('loading','lazy');
+  fr.src='https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&dynamicHeight=1&utm_source='+encodeURIComponent(utm);
+  bx.appendChild(fr);var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};document.body.appendChild(sc);
+ }
+ if(TEST_MODE)$('tm').textContent='Modo de prueba local: no se envía nada a ningún servidor.';
+ var root=document.documentElement,mode='auto';
+ try{mode=localStorage.getItem('tema')||'auto'}catch(e){}
+ function ap(){if(mode==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',mode);$('theme').textContent='Tema: '+({auto:'auto',light:'claro',dark:'oscuro'}[mode])}
+ ap();
+ $('theme').onclick=function(){mode={auto:'light',light:'dark',dark:'auto'}[mode];try{localStorage.setItem('tema',mode)}catch(e){}ap()};
+ var rs=document.querySelectorAll('input[name=edad]');for(var i=0;i<rs.length;i++)rs[i].addEventListener('change',function(){var m=this.value==='16-17';$('minor').hidden=!m;if(!m){$('perm').checked=false;$('e-perm').classList.remove('show')}});
+ function show(t,c){var m=$('msg');m.textContent=t;m.className='msg show '+c}
+ $('f').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var em=$('email').value.trim(),okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em),okC=$('ok').checked;
+  $('e-email').classList.toggle('show',!okE);$('email').classList.toggle('bad',!okE);
+  var edad=(document.querySelector('input[name=edad]:checked')||{}).value||'',minor=edad==='16-17',okP=!minor||$('perm').checked;
+  $('e-perm').classList.toggle('show',!okP);
+  $('e-ok').classList.toggle('show',!okC);
+  if(!okE||!okC||!okP){show('Revisa lo que está en rojo.','err');(!okE?$('email'):!okP?$('perm'):$('ok')).focus();return}
+  var pago=(document.querySelector('input[name=pago]:checked')||{}).value||'';
+  var data={email:em,examen:$('examen').value.trim(),pago:pago,cual:$('cual').value.trim(),edad:edad,permiso_tutor:minor?true:'',aviso:true,utm_source:utm,ts:new Date().toISOString()};
+  var b=$('send');b.disabled=true;b.textContent='Enviando…';show('Enviando…','info');
+  function done(){$('fbody').style.display='none';var t=$('thanks');t.classList.add('show');t.focus()}
+  if(TEST_MODE&&qs.get('simular')==='error'){setTimeout(function(){b.disabled=false;b.textContent='Avísame';show('No pudimos enviar tu correo. Revisa tu conexión e inténtalo de nuevo.','err')},600);return}
+  if(TEST_MODE){setTimeout(function(){window.__ultimoEnvio=data;done()},(qs.get('lento')?2500:400));return}
+
+ });
+})();
+</script>
+</body></html>
